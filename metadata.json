@@ -1,0 +1,6 @@
+{
+  "name": "Study with AI — Personal Socratic English Writing Coach",
+  "description": "A personalized Socratic English writing coach for CEFR B1-B2 high school learners to develop ideas, vocabulary, and independent writing skills.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

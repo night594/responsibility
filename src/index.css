@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --bg-canvas: #F6FAFA;
+    --bg-card: #FFFFFF;
+    --bg-subtle: #ECFEFF;
+    --text-main: #0F172A;
+    --text-secondary: #64748B;
+    --border-hairline: #E2E8F0;
+    --accent-primary: #0E7490;
+    --accent-secondary: #155E75;
+    --color-success: #047857;
+    --color-warning: #B45309;
+  }
+
+  .dark {
+    --bg-canvas: #0B1317;
+    --bg-card: #111C22;
+    --bg-subtle: #132A33;
+    --text-main: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --border-hairline: #1E313B;
+    --accent-primary: #0E7490;
+    --accent-secondary: #22D3EE;
+    --color-success: #34D399;
+    --color-warning: #FBBF24;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-main);
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes flashHighlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(14, 116, 144, 0.55);
+    transform: scale(1);
+  }
+  30% {
+    box-shadow: 0 0 0 8px rgba(14, 116, 144, 0.35);
+    transform: scale(1.01);
+  }
+  65% {
+    box-shadow: 0 0 0 12px rgba(34, 211, 238, 0.18);
+    transform: scale(1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 116, 144, 0);
+    transform: scale(1);
+  }
+}
+
+.animate-flash-once {
+  animation: flashHighlight 1.15s cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom thin scrollbars for chat & scrollable prompt containers */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.3);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.5);
+}
